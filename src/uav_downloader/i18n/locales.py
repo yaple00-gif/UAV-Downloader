@@ -3,11 +3,12 @@
 """Localization strings for the GUI apps."""
 
 LANGUAGES = [
-    ('en', 'English'), ('th', 'ไทย'), ('zh', '繁體中文'),
+    ('en', 'English'), ('ko', '한국어'), ('th', 'ไทย'), ('zh', '繁體中文'),
     ('zh-Hans', '简体中文'), ('ja', '日本語'),
 ]
 FONTS = {
     'en': 'Microsoft JhengHei',
+    'ko': 'Malgun Gothic',
     'zh': 'Microsoft JhengHei',
     'zh-Hans': 'Microsoft YaHei',
     'ja': 'Yu Gothic UI',
@@ -1668,6 +1669,68 @@ _WORKFLOW_EN = {
 for _locale in STRINGS.values():
     _locale.update(_WORKFLOW_EN)
 
+
+# Korean localization (community translation)
+# Start from English so newly added keys remain available; translated labels below
+# override the fallback. Placeholder names are intentionally preserved.
+STRINGS['ko'] = dict(STRINGS['en'])
+STRINGS['ko'].update({'app_brand_2': '다중 사이트 다운로드 도구', 'status_ready': '준비됨', 'site_label': '사이트', 'open_btn': '열기', 'go_btn': '이동', 'lang_label': '언어', 'lang_picker_title': '언어 선택', 'proxy_card_title': '프록시 설정', 'proxy_card_desc': '이 앱의 사이트 접속, 썸네일 및 다운로드 트래픽에만 프록시를 적용합니다. Windows 전체 프록시 설정은 변경하지 않습니다.', 'proxy_save': '저장', 'proxy_clear': '사용 안 함', 'proxy_saved': '저장됨', 'proxy_enabled': '프록시 사용 중', 'proxy_disabled': '프록시 사용 안 함', 'proxy_windows_enabled': 'Windows 수동 프록시 사용 중', 'proxy_windows_missing': 'Windows 수동 프록시가 설정되어 있지 않습니다.', 'proxy_windows_pac': 'Windows PAC 자동 설정 URL을 감지했습니다. 현재 수동 ProxyServer만 지원합니다.', 'proxy_windows_invalid': 'Windows 수동 프록시 설정을 해석할 수 없습니다.', 'proxy_invalid': '형식이 올바르지 않습니다. host:port 또는 전체 프록시 URL을 입력하세요.', 'proxy_help': '사용자 지정 HTTP/HTTPS/SOCKS 프록시를 저장하거나 Windows에 설정된 수동 ProxyServer를 사용할 수 있습니다. PAC URL은 안내만 표시하며 실행하지 않습니다. WPAD 자동 감지는 아직 지원하지 않습니다. 변경 사항은 즉시 적용됩니다.', 'cf_card_title': '🛡️ Cloudflare 차단 대응 (고급)', 'cf_card_desc': 'Cloudflare 인증을 통과한 브라우저 세션의 cf_clearance 값을 가져옵니다. 선택한 호스트에만 적용됩니다.', 'cf_host_label': '호스트', 'cf_save': '저장', 'cf_clear': '지우기', 'cf_saved': '저장됨', 'cf_status': '설정된 사이트: {hosts}', 'cf_status_none': '설정된 사이트 없음', 'cf_help': 'Chrome에서 해당 사이트 열기 → Cloudflare 인증 통과 → F12 → Application → Cookies → cf_clearance 값을 복사해 입력하세요. User-Agent는 Console에서 navigator.userAgent를 실행해 복사합니다.\\n\\n주의: cf_clearance는 IP와 User-Agent에 연결됩니다. 앱도 브라우저와 동일한 네트워크/VPN 및 UA를 사용해야 합니다. 약 30분~수 시간 후 만료될 수 있으며 해당 도메인에서만 작동합니다. 성공을 보장하지 않는 고급 방법입니다. 데이터는 사용자 PC에만 저장됩니다.', 'tab_browse': '탐색', 'tab_download': '다운로드', 'tab_settings': '설정', 'browse_category': '영상 탐색', 'category_label': '카테고리:', 'sort_latest': '최신순', 'search_placeholder': '검색어 입력…', 'search_btn': '검색', 'hanime_filter_button': '상세 필터', 'hanime_filter_active': '필터 적용됨', 'hanime_filter_title': 'Hanime1 상세 필터', 'hanime_filter_desc': '장르, 정렬, 게시일, 영상 길이 및 여러 태그를 조합할 수 있습니다. 우라 애니메이션, 숏 애니메이션 및 전체 태그 목록을 포함합니다.', 'hanime_filter_any': '전체', 'hanime_filter_query': '키워드', 'hanime_filter_genre': '장르', 'hanime_filter_sort': '정렬', 'hanime_filter_date': '게시일', 'hanime_filter_duration': '영상 길이', 'hanime_filter_tags': '태그', 'hanime_filter_tag_search': '태그 240개 검색…', 'hanime_filter_selected_tags': '{count}개 선택', 'hanime_filter_other_tags': '기타 태그', 'hanime_filter_apply': '필터 적용', 'hanime_filter_reset': '모두 지우기', 'hanime_filter_result': '⚙ 사용자 지정 필터 결과', 'download_selected': '선택 항목 다운로드', 'select_all_btn': '전체 선택', 'first_page': '« 처음', 'prev_page': '< 이전', 'page_n': '{n}페이지', 'next_page': '다음 >', 'select': '선택', 'selected': '선택됨', 'sidebar_title': '태그', 'tags_jable_only': 'JableTV 전용 태그', 'no_thumbnail': '(썸네일 없음)', 'loading_browse': '불러오는 중…', 'no_results': '영상을 찾을 수 없습니다.', 'fetch_error': '불러오기에 실패했습니다. 다시 시도하세요.', 'url_not_supported': '지원하지 않는 URL입니다.', 'crawling_url': '목록 가져오는 중…', 'crawl_added': '영상 {n}개를 다운로드 대기열에 추가했습니다.', 'category_load_failed': '카테고리를 불러오지 못했습니다. Cloudflare 차단일 수 있습니다. 다시 시도하세요.', 'mirrors_blocked': '모든 미러가 Cloudflare에 차단되었습니다. VPN 또는 다른 네트워크를 사용하세요.', 'blocked_vpn_hint': '모든 미러가 Cloudflare에 차단되었습니다. VPN/다른 네트워크를 사용하거나 설정에서 cf_clearance 쿠키를 가져오세요.', 'parse_failed_short': '차단되었거나 페이지 분석에 실패했습니다. 다시 시도하세요.', 'open_folder_failed_title': '폴더를 열 수 없습니다.', 'save_location': '저장 위치', 'url_label': '동영상 URL', 'browse_folder': '찾아보기', 'download_btn': '다운로드', 'download_all_btn': '모두 다운로드', 'cancel_all': '모두 취소', 'retry_short': '재시도', 'requeue_short': '대기열에 다시 추가', 'clear_list': '목록 비우기', 'add_to_queue': '대기열에 추가', 'browse_import': '탐색 · 선택 항목 열기', 'speed_limit': '속도 제한', 'unlimited': '무제한', 'concurrent': '동시 다운로드 수', 'max_n': '최대 {n}개', 'dl_list_empty': '다운로드 항목이 없습니다.', 'dl_list_more_not_shown': '외 {n}개 항목', 'subtitle_queue_status': '자막 처리 {active}개, 대기 {pending}개', 'subtitle_local_files': '기존 동영상 자막 만들기', 'subtitle_local_need_mode': '먼저 설정에서 자막 언어를 선택하세요.', 'subtitle_local_video_filter': '동영상 파일', 'subtitle_local_all_filter': '모든 파일', 'subtitle_local_added': '자막 처리 대기열에 파일 {n}개를 추가했습니다.', 'subtitle_local_missing': '파일을 찾을 수 없습니다: {path}', 'state_downloading': '다운로드 중', 'state_waiting': '대기 중', 'state_downloaded': '다운로드 완료', 'state_cancelled': '취소됨', 'state_error': '오류', 'state_merging': '병합 중', 'settings_title': '설정', 'settings_desc': '다운로드 환경설정 및 앱 정보를 관리합니다.', 'update_card_title': '업데이트', 'update_current': '현재 버전: v{version}', 'update_idle': '아직 업데이트를 확인하지 않았습니다.', 'update_check_btn': '업데이트 확인', 'update_now_btn': '지금 업데이트', 'update_prompt_title': '새 버전을 사용할 수 있습니다.', 'update_prompt_later': '나중에', 'update_checking': '업데이트 확인 중…', 'update_uptodate': '최신 버전을 사용 중입니다.', 'update_available': '새 버전: {version}', 'update_downloading': '다운로드 중 {pct}%…', 'update_failed': '업데이트에 실패했습니다. 나중에 다시 시도하세요.', 'update_from_source': '소스 코드에서 실행 중입니다. 직접 업데이트하세요.', 'update_new_badge': '● 새 버전', 'update_restarting': '업데이트를 다운로드했습니다. 다시 시작하는 중…', 'download_settings': '다운로드 설정', 'queue_card_title': '저장된 다운로드 대기열', 'queue_card_desc': '다운로드 목록은 여기에 저장되며 다음 실행 시 다시 불러옵니다.', 'queue_path_label': '파일 위치', 'open_queue_folder': '폴더 열기', 'clear_saved_queue': '저장된 대기열 비우기', 'clear_saved_queue_confirm': '저장된 다운로드 대기열을 지울까요? 현재 목록도 비워지며 되돌릴 수 없습니다.', 'clear_saved_queue_done': '저장된 대기열을 비웠습니다.', 'clear_saved_queue_failed': '저장된 대기열을 지우지 못했습니다.', 'save_location_setting': '저장 위치', 'save_location_desc': '기본 다운로드 폴더를 설정합니다.', 'speed_limit_setting': '속도 제한', 'speed_limit_desc': '다운로드 작업별 최대 대역폭을 제한합니다.', 'concurrent_setting': '동시 다운로드', 'concurrent_desc': '동영상 다운로드에만 적용됩니다(1~32). AI 자막은 별도 백그라운드 대기열을 사용하므로 다운로드 슬롯을 차지하지 않습니다.', 'max_workers_per_video_setting': '영상별 작업 스레드', 'max_workers_per_video_desc': '영상 하나의 분할 다운로드 스레드 상한(1~{n})입니다. MissAV는 영상당 최대 4개, 전체 최대 8개이며 SupJav/Hanime1 직접 다운로드는 최대 4개입니다. 낮추면 프록시 부하를 줄일 수 있습니다.', 'slow_requeue_setting': '느린 다운로드 자동 재시도', 'slow_requeue_unit': 'KB/s (0 = 끔)', 'slow_requeue_desc': '{grace}초마다 최근 속도를 확인합니다(완전 정지도 포함). 지정한 KB/s보다 느리면 최대 {n}회 대기열에 다시 넣고, 이후 경고 후 다운로드를 계속합니다. 재시도 시 전송을 다시 시작합니다. 0은 비활성화이며 전역 속도 제한 사용 시 자동 재시도하지 않습니다.', 'slow_requeue_exhausted': '자동 재시도 {n}회 후에도 느립니다. 추가 자동 재시도 없이 다운로드를 계속합니다.', 'filename_mode_setting': '파일 이름 형식', 'filename_mode_full': '품번 + 전체 제목', 'filename_mode_code': '품번만', 'filename_mode_desc': '품번만 저장하면 첫 공백 앞까지의 텍스트를 사용합니다(예: FC2-PPV-1234567). 공백이 없으면 전체 제목을 유지합니다. 이후 새로 생성되는 다운로드에만 적용됩니다.', 'about': '정보', 'app_full_name': 'UAV Downloader', 'disclaimer': '교육 및 연구 목적으로만 사용하세요.', 'st_title': '다중 사이트 자동 다운로드 도구', 'st_header': 'UAV Watcher', 'st_header_sub': '다중 사이트 자동 다운로드', 'st_save_location': '저장 위치:', 'st_browse': '찾아보기', 'st_baseline_date': '기준 날짜:', 'st_date_hint': '(YYYY-MM-DD, 이 날짜 이후의 영상만 다운로드)', 'st_calendar': '달력', 'st_date_quick': '빠른 날짜 선택', 'st_date_yesterday': '어제', 'st_date_month_1': '1개월 전', 'st_date_month_2': '2개월 전', 'st_date_month_3': '3개월 전', 'st_date_month_6': '6개월 전', 'st_calendar_title': '기준 날짜 선택', 'st_weekdays': '월|화|수|목|금|토|일', 'st_date_today': '오늘', 'st_calendar_cancel': '취소', 'st_site_settings_button': '사이트별 날짜 및 폴더', 'st_site_settings_title': '사이트별 모니터링 설정', 'st_site_settings_desc': '각 사이트마다 감지 기준 날짜와 저장 폴더를 따로 설정할 수 있습니다. 공통 기본값을 사용하면 Watcher 메인 화면 설정을 자동으로 따릅니다.', 'st_site_settings_default': '모든 사이트에 공통 기본값 사용', 'st_site_settings_custom_count': '{count}개 사이트에서 사용자 지정 설정 사용', 'st_site_use_default_folder': '공통 폴더 사용', 'st_site_use_default_date': '공통 날짜 사용', 'st_site_settings_save': '사이트별 설정 저장', 'st_site_folder_required': '{site}의 사용자 지정 폴더를 비워둘 수 없습니다.', 'st_site_date_invalid': '{site}의 날짜 형식이 올바르지 않습니다. YYYY-MM-DD 형식을 사용하세요.', 'st_folder_error': '저장 폴더를 사용할 수 없습니다.', 'st_folder_error_msg': '이 폴더를 만들거나 사용할 수 없습니다:\\n{path}\\n\\n{error}', 'st_select_hint': '사이트와 카테고리를 선택하세요(여러 개 선택 가능):', 'st_select_all': '전체 선택', 'st_filter_categories': '카테고리 검색', 'st_categories_expand': '카테고리 편집', 'st_categories_collapse': '접기', 'st_settings_expand': '설정 표시', 'st_settings_collapse': '설정 숨기기', 'st_activity_show': '활동 표시', 'st_activity_hide': '활동 숨기기', 'st_group_feeds': '피드 / 순위', 'st_group_categories': '주요 카테고리', 'st_group_providers': '채널 / 제작사', 'st_group_genres': '장르', 'st_group_makers': '제작사 (고급)', 'st_group_dates': '게시일', 'st_group_durations': '영상 길이', 'st_hanime_tags_features': '콘텐츠 특징', 'st_hanime_tags_relationships': '인물 관계', 'st_hanime_tags_roles': '역할 / 직업', 'st_hanime_tags_characters': '캐릭터 속성', 'st_hanime_tags_appearance': '외모', 'st_hanime_tags_clothing': '의상', 'st_hanime_tags_locations': '장소', 'st_hanime_tags_themes': '스토리 / 주제', 'st_hanime_tags_acts': '행위 / 체위', 'st_start': '모니터링 시작', 'st_stop': '중지', 'st_check_now': '지금 확인', 'st_idle': '대기 중', 'st_running': '● 실행 중', 'st_scanning': '● 검색 중', 'st_downloading': '● 다운로드 중', 'st_stopped': '중지됨', 'st_footer': '팁: 창을 닫으면 프로그램이 종료됩니다. 계속 실행하려면 최소화하세요. 자동 확인 일정은 변경할 수 있습니다.', 'st_footer_short': '자동 확인 일정 설정', 'st_activity': '활동', 'st_schedule': '일정', 'st_schedule_title': '자동 확인 일정', 'st_schedule_interval': '간격', 'st_schedule_hours': '시간', 'st_schedule_daily': '매일 실행 시간', 'st_schedule_local_time': '컴퓨터 현지 시간: {zone} (UTC{offset})', 'st_schedule_hint': '1~168시간 간격 또는 이 컴퓨터의 현지 시간 기준 매일 실행을 설정할 수 있습니다.', 'st_schedule_save': '일정 저장', 'st_schedule_summary_interval': '{hours}시간마다', 'st_schedule_summary_daily': '매일 {time} (현지 시간)', 'st_schedule_invalid_hours': '1~168 사이의 정수를 입력하세요.', 'st_schedule_invalid_time': '올바른 24시간 형식(HH:MM)을 입력하세요.', 'st_schedule_saved': '일정을 저장했습니다.', 'st_scan_queued': '지금 확인 작업을 대기열에 추가했습니다.', 'st_waiting_schedule': '다음 예약 확인을 기다리는 중', 'st_stopping': '● 중지 중', 'st_progress_idle': '진행 중인 다운로드 없음', 'st_scan_progress': '검색 중: {site} / {category} · {page}페이지', 'st_candidates_found': '다운로드 대상 {count}개 발견', 'st_no_folder': '폴더 없음', 'st_no_folder_msg': '먼저 다운로드 폴더를 선택하세요.', 'st_no_cat': '카테고리 없음', 'st_no_cat_msg': '사이트 카테고리를 하나 이상 선택하세요.', 'st_bad_date': '날짜 오류', 'st_bad_date_msg': '날짜 형식은 YYYY-MM-DD여야 합니다.', 'st_started_msg': '모니터링을 시작했습니다. 이 창을 최소화해도 됩니다.', 'st_subtitle': '신규 영상 자동 감지 및 다운로드', 'st_window_title': '{app} v{version} — 다중 사이트 자동 다운로드', 'st_version_by': 'v{version}', 'st_lang_label': '언어', 'st_lang_picker_title': '언어 선택', 'st_detect_failed': '⚠ 감지 실패, 재시도 중', 'st_choose_folder': '동영상 저장 폴더 선택', 'st_blocked': '차단됨', 'st_interval': '간격', 'st_site': '사이트', 'st_category': '카테고리', 'st_status': '상태', 'st_log': '로그', 'st_resolution': '화질:', 'st_resolution_highest': '최고 화질', 'st_resolution_lowest': '최저 화질 (용량 절약)', 'st_version_preference': '버전 우선순위:', 'st_pref_chinese': '중국어 자막 우선', 'st_pref_uncensored': '무수정판 / 유출판 우선', 'st_pref_standard': '일반판 우선', 'st_pref_all': '모든 버전 (폴더 분리)', 'st_storage_failed': '저장소 입출력 오류가 발생해 모니터링을 중지했습니다. 재시도 전에 저장 공간과 장치 상태를 확인하세요.', 'st_pref_english': '영어 자막 우선', 'st_pref_reducing_mosaic': '모자이크 감소판 우선', 'st_scan_running': '백그라운드 검색이 이미 실행 중입니다. 잠시 기다리세요.', 'st_checking_now': '확인 중…', 'st_preparing': '준비 중…', 'st_folder_set': '저장 위치 설정됨: {path}', 'st_target_log': '대상: {sites} — {categories}', 'st_baseline_log': '기준 날짜: {date}', 'st_no_output_configured': '출력 폴더가 설정되지 않았습니다.', 'st_no_targets_selected': '사이트/카테고리가 선택되지 않았습니다.', 'st_worker_started': '작업 시작', 'st_worker_stopped': '작업 중지', 'resolution_setting': '영상 화질', 'resolution_desc': '다운로드 화질을 최고, 1080p, 720p, 480p, 360p 또는 최저로 선택합니다.', 'resolution_highest': '최고 화질', 'resolution_lowest': '최저 화질 (용량 절약)', 'subtitle_setting': 'AI 자막:', 'subtitle_desc': '다운로드 후 일본어 음성에서 선택 가능한 SRT 자막 파일을 생성합니다. 음성 인식은 로컬에서 처리됩니다. 기본 자동 모드는 CPU에 최적화되어 별도 GPU가 필요 없으며, 최초 자막 요청 시 약 178MB의 인식 모델을 다운로드합니다. 번역도 기본적으로 로컬에서 처리하며, 번역 자막에 필요한 별도 약 147MB 모델은 최초 사용 시 다운로드합니다. 원하는 LLM API를 직접 설정할 수도 있습니다.', 'subtitle_none': '생성 안 함', 'subtitle_ja': '일본어 (.ja.srt)', 'subtitle_en': '영어 (.en.srt)', 'subtitle_zh': '번체 중국어 (.zh-TW.srt)', 'subtitle_all': '일본어 + 영어 + 중국어', 'recognition_quality_setting': '음성 인식 품질', 'recognition_quality_auto': '자동 (권장)', 'recognition_quality_quality': '정확도 우선', 'recognition_quality_balanced': '균형', 'recognition_quality_fast': '빠른 처리', 'recognition_quality_desc': '자동: ReazonSpeech / 약 178MB, CPU 효율적이며 외장 GPU 불필요 · 정확도 우선: large-v3-turbo q5 / 약 574MB · 균형: small q5 / 약 190MB · 빠른 처리: base q5 / 약 60MB. 모델은 최초 사용 시 다운로드됩니다. 자동 모드는 실행 실패 또는 잘못된 출력 구조가 확인된 경우에만 균형 모델로 전환합니다.', 'translation_provider_setting': '번역 방식', 'translation_provider_configure': '설정', 'translation_provider_hint': '기본값은 로컬 번역입니다. 별도 약 147MB 모델은 번역 자막을 처음 생성할 때 다운로드됩니다. 직접 LLM API를 설정할 수도 있습니다.', 'translation_dialog_title': '자막 번역 방식', 'translation_dialog_subtitle': '로컬 우선, 외부 LLM API도 선택 가능', 'translation_source_title': '번역 방식 선택', 'translation_source_desc': '이 설정은 영어 및 번체 중국어 번역에만 적용됩니다. 일본어 음성 인식은 계속 로컬에서 처리됩니다.', 'translation_provider_local': '로컬 번역 (기본값)', 'translation_provider_openai': 'OpenAI', 'translation_provider_anthropic': 'Anthropic', 'translation_provider_gemini': 'Google Gemini', 'translation_provider_compatible': 'OpenAI 호환 API', 'translation_provider_summary_local_short': '로컬 (기본값)', 'translation_provider_summary_local': '로컬 번역 (기본값, API 키 불필요)', 'translation_provider_summary_cloud': '{provider} · {state}', 'translation_key_state_environment_short': '환경 변수 키', 'translation_key_state_saved_short': '키가 안전하게 저장됨', 'translation_key_state_optional_short': '서비스에 따라 키 필요', 'translation_key_state_missing_short': '키가 설정되지 않음', 'translation_local_title': '이 PC에서 모든 번역 처리', 'translation_local_desc': '영상, 음성 또는 자막 텍스트를 번역 서비스로 전송하지 않습니다. UAV 앱만 다운로드하면 됩니다. 영어 또는 중국어 작업을 처음 실행할 때 약 147MB의 로컬 모델을 자동으로 가져옵니다. 수동 설치는 필요하지 않습니다. SSL 가로채기로 다운로드가 차단되면 EXE 옆에 둔 검증된 모델 ZIP도 사용할 수 있습니다.', 'translation_cloud_privacy': '개인정보 안내: 미디어에서 파생되어 전송되는 데이터는 인식된 자막 텍스트뿐입니다. 필요한 API 인증 정보와 일반 연결 메타데이터도 전송됩니다. 영상과 음성은 전송하지 않습니다.', 'translation_cloud_policy_notice': '참고: 각 외부 서비스의 콘텐츠 정책, 가격 및 이용 가능 여부가 적용되며 성인 콘텐츠를 거부할 수 있습니다.', 'translation_base_url_label': 'API 기본 URL', 'translation_chat_endpoint_label': 'Chat Completions URL', 'translation_model_label': '모델', 'translation_api_key_label': 'API 키', 'translation_api_key_placeholder': '저장된 키를 유지하려면 비워 두세요.', 'translation_clear_key': '키 지우기', 'translation_key_state_environment': '환경 변수의 API 키가 활성화되어 있습니다. 시스템 환경 변수에서 제거하거나 변경하세요.', 'translation_key_state_saved': 'API 키는 Windows 사용자 계정 범위 암호화로 보호되며 이 입력란에 다시 표시되지 않습니다.', 'translation_key_state_optional': '저장된 키가 없습니다. 로컬 Ollama/LiteLLM은 키가 필요하지 않을 수 있지만 원격 서비스는 대개 필요합니다.', 'translation_key_state_missing': 'API 키가 설정되지 않았습니다.', 'translation_compatible_preset': '서비스 프리셋', 'translation_compatible_custom': '사용자 지정', 'translation_compatible_help': 'DeepSeek, OpenRouter, Groq, Ollama 또는 LiteLLM 프리셋을 적용한 뒤 계정이나 로컬 서비스에 맞게 전체 Chat Completions URL과 모델을 조정하세요.', 'translation_save_replace': '설정 저장 / 변경', 'translation_use_local': '로컬 번역 사용', 'translation_close': '닫기', 'translation_error_title': '번역 설정을 저장하지 못했습니다.', 'translation_api_key_required': '이 서비스에는 API 키가 필요합니다. 키를 입력하거나 로컬 번역으로 전환하세요.', 'translation_key_cleared': '안전하게 저장된 API 키를 삭제했습니다.', 'translation_saved_local': '로컬 번역을 선택했습니다. 기본값이며 개인정보 보호에 가장 유리한 모드입니다.', 'translation_saved_cloud': '번역 방식이 저장되었습니다. 새 자막 번역 작업부터 적용됩니다.', 'translation_api_failure_local_hint': 'API를 사용할 수 없다면 번역 방식 설정에서 로컬로 전환하세요.', 'subtitle_stage_queued': '자막 작업 대기 중', 'subtitle_stage_runtime': '자막 엔진 다운로드 중', 'subtitle_stage_model': '선택한 음성 모델 다운로드 중 (최초 1회)', 'subtitle_stage_translation_model': '로컬 번역 모델 준비 중 (최초 약 147MB)', 'subtitle_stage_audio': '동영상 오디오 추출 중', 'subtitle_stage_transcribe_ja': '일본어 음성 로컬 인식 중', 'subtitle_stage_translate_en': '영어 자막 번역 중', 'subtitle_stage_translate_zh': '번체 중국어 자막 번역 중', 'subtitle_stage_done': '자막 처리 완료', 'subtitle_elapsed': '경과 시간 {elapsed}', 'subtitle_processing': '자막 처리 중', 'subtitle_ready': '   [자막 생성 완료] 선택 가능한 파일 {count}개', 'subtitle_source_chinese_skip': '원본 버전에 중국어 자막이 있어 중국어 AI 자막 생성을 건너뛰었습니다.', 'subtitle_no_speech': '일본어 음성이 감지되지 않았습니다.', 'subtitle_empty_result': '자막 엔진이 자막 파일을 생성하지 못했습니다.', 'subtitle_failed': '자막 생성 실패: {error} (동영상은 보존됨)', 'subtitle_cancelled': '자막 처리가 취소되었습니다.', 'subtitle_retry_pending': '자막 생성이 완료되지 않았습니다. 10분 후 다시 시도합니다. 동영상은 보존됩니다.', 'st_subtitling': '● 자막 생성 중', 'missav_lang': 'en', 'supjav_lang': '', 'jable_lang': 'en'})
+STRINGS['ko'].update({
+    'selection_count': '{selected}개 선택 · 현재 페이지 {page}개',
+    'select_page_btn': '현재 페이지 선택',
+    'select_all_results_btn': '전체 검색 결과 선택',
+    'review_selected_btn': '선택 항목 검토',
+    'clear_selection_btn': '선택 해제',
+    'selecting_all_results': '전체 선택 중… {page}페이지 · {count}개 발견',
+    'selection_all_done': '중복 없는 결과 {count}개를 선택했습니다.',
+    'selection_all_partial': '검색 미완료: {count}개 발견 · {reason}',
+    'selection_scan_repeated': '서버가 같은 페이지를 반복해 안전하게 중단했습니다.',
+    'selection_scan_cancelled': '선택 검색이 취소되었습니다.',
+    'selection_preview_title': '선택한 영상 검토',
+    'selection_preview_desc': '영상 {count}개 · 계속하기 전에 제목, 사이트 및 옵션을 확인하세요.',
+    'selection_preview_empty': '선택한 영상이 없습니다.',
+    'selection_preview_add': '대기열에 추가',
+    'selection_preview_download': '지금 다운로드',
+    'selection_preview_cancel': '취소',
+    'selection_preview_more': '선택 항목 {count}개가 더 포함되어 있습니다.',
+    'selection_preview_resolution': '해상도',
+    'selection_preview_template': '파일 이름 형식',
+    'queue_summary': '추가 {added}개 · 중복 {duplicates}개 · 미지원 {unsupported}개',
+    'queue_started_summary': '시작 {started}개 · 중복 {duplicates}개 · 미지원 {unsupported}개',
+    'queue_filter_all': '전체', 'queue_filter_active': '진행 중', 'queue_filter_queued': '대기 중',
+    'queue_filter_failed': '실패', 'queue_filter_done': '기록', 'queue_filter_paused': '일시 중지',
+    'queue_filter_empty': '이 필터에 해당하는 항목이 없습니다.',
+    'clear_queue_confirm': '대기열과 기록을 모두 비울까요? 진행 중인 작업이 중지되고 임시 조각 파일이 삭제될 수 있습니다.',
+    'cancel_all_confirm': '진행 중이거나 대기 중인 모든 작업을 취소할까요? 재개 가능한 임시 파일을 보존하려면 모두 일시 중지를 사용하세요.',
+    'pause_short': '일시 중지', 'pause_all': '모두 일시 중지', 'resume_short': '재개',
+    'import_urls': 'URL 가져오기', 'paste_urls': 'URL 붙여넣기', 'export_queue': '내보내기',
+    'import_complete': '가져오기 {added}개 · 중복 {duplicates}개 · 미지원 {unsupported}개',
+    'import_failed': 'URL을 가져오지 못했습니다.', 'export_complete': '대기열/기록을 내보냈습니다.',
+    'export_failed': '대기열/기록을 내보내지 못했습니다.', 'copy_diagnostics': '진단 정보를 복사했습니다.',
+    'disk_preflight_failed': '저장 위치를 사용할 수 없습니다: {error}',
+    'disk_low_space': '남은 공간은 {free}GB입니다. 최소 {minimum}GB가 필요합니다.',
+    'job_details': '{site} · {code} · {resolution}', 'eta_label': '예상 시간 {eta}',
+    'filename_template_setting': '파일 이름 템플릿',
+    'filename_template_desc': '사용 가능한 항목: {title}, {code}, {site}. 경로에 사용할 수 없는 문자는 거부됩니다.',
+    'download_schedule_setting': '일일 다운로드 시작 시간',
+    'download_schedule_desc': '선택 사항인 현지 시간 HH:MM입니다. 비워 두면 다운로드가 즉시 시작됩니다.',
+    'minimum_free_setting': '최소 여유 공간',
+    'minimum_free_desc': '일괄 작업 시작 전 저장 위치의 여유 공간을 확인합니다(GB).',
+    'auto_retry_setting': '네트워크 재시도 횟수',
+    'auto_retry_desc': '일시적인 네트워크/Cloudflare 오류를 지수형 대기 방식으로 재시도합니다(0~10).',
+    'notify_complete_setting': '완료 알림',
+    'notify_complete_desc': '일괄 작업이 대기 상태가 되면 시스템 알림을 재생합니다.',
+    'batch_complete': '다운로드 작업이 완료되었습니다.',
+    'problem_unsupported_url': '설치된 사이트 어댑터에서 지원하지 않는 URL입니다.',
+    'problem_disk_full': '저장 위치의 여유 공간이 부족합니다.',
+    'problem_permission': '저장 위치에 쓸 수 없습니다. 폴더 권한을 확인하세요.',
+    'problem_ffmpeg_missing': 'ffmpeg를 사용할 수 없습니다. 앱을 다시 설치하거나 ffmpeg 경로를 설정하세요.',
+    'problem_blocked': '사이트 또는 CDN이 요청을 차단했습니다. 나중에 다시 시도하거나 VPN/Cloudflare 설정을 확인하세요.',
+    'problem_network': '네트워크 연결이 끊겼습니다. 가능한 경우 UAV가 다시 시도합니다.',
+    'problem_video_missing': '영상이 삭제되었거나 더 이상 사용할 수 없습니다.',
+    'problem_parse_or_unknown': '페이지 구조가 변경되었거나 예상하지 못한 응답을 반환했을 수 있습니다.',
+})
+
 _THAI_CORE = {
     'app_brand_2': 'โปรแกรมดาวน์โหลดหลายเว็บไซต์',
     'status_ready': 'พร้อมใช้งาน',
@@ -1960,6 +2023,18 @@ STATE_LABELS = {
     '封鎖/解析失敗': {'en': 'Blocked', 'th': 'ถูกบล็อก/อ่านไม่ได้', 'zh': '封鎖或解析失敗', 'zh-Hans': '封锁或解析失败', 'ja': 'ブロック'},
 }
 
+# Korean labels for the compact status strings.
+for _code, _label in {
+    '下載中': '다운로드 중', '字幕準備中': '자막 준비 중',
+    '字幕模型準備中': '자막 모델 준비 중', '字幕辨識中': '음성 인식 중',
+    '字幕翻譯中': '자막 번역 중', '準備中': '준비 중', '等待中': '대기 중',
+    '等待重試': '재시도 대기', '已排程': '예약됨', '已暫停': '일시 중지',
+    '已下載': '완료', '未偵測到日語語音': '일본어 음성이 감지되지 않음',
+    '未完成': '미완료', '已取消': '취소됨', '網址錯誤': 'URL 오류',
+    '封鎖/解析失敗': '차단 또는 분석 실패',
+}.items():
+    STATE_LABELS[_code]['ko'] = _label
+
 # Active language - set before GUI init
 _current_lang = 'en'
 
@@ -1992,3 +2067,10 @@ def ui_font():
 def state_label(code):
     labels = STATE_LABELS.get(code, {})
     return labels.get(_current_lang) or labels.get('en') or code
+
+
+# Keep Korean complete when new keys are appended by later locale blocks.
+# Existing Korean translations take precedence over the English fallback.
+STRINGS['ko'] = {**STRINGS['en'], **STRINGS['ko']}
+
+STRINGS['ko'].update({'bandwidth_quick_hint': '빠른 속도 제한', 'bandwidth_title': '대역폭 제한', 'close_without_save': '저장하지 않고 변경 사항을 닫을까요?', 'partial_busy': '부분 내보내기가 이미 진행 중입니다.', 'partial_confirm': '처음부터 연속된 {count}/{total}개 구간을 별도의 .partial.mp4 파일로 영상 저장 폴더에 내보낼까요? 첫 번째 누락 구간에서 재생이 끝납니다. 원래 작업은 미완료 상태로 유지되며 다시 시도할 수 있습니다.', 'partial_error': '부분 내보내기에 실패했습니다. 작업과 원본 구간 파일은 변경되지 않았습니다.', 'partial_export': '부분 내보내기', 'preview_browser': '브라우저 미리보기', 'preview_failed': '미리보기를 열지 못했습니다.', 'preview_opened': '미리보기를 열었습니다.', 'problem_incomplete_segments': '일부 영상 구간이 누락되었습니다. 다시 시도하거나 확인된 구간만 부분 내보내기 하세요.', 'problem_segment_access_denied': '영상 서버가 일부 구간 요청을 거부했습니다. 나중에 다시 시도하세요.', 'problem_storage_io': '저장 장치에서 읽기/쓰기 오류가 발생했습니다. 디스크 상태와 여유 공간을 확인하세요.', 'problem_storage_path': '저장 경로를 사용할 수 없습니다. 폴더와 드라이브 연결 상태를 확인하세요.', 'queue_save_failed': '대기열 및 복구 기록을 저장하지 못했습니다.', 'queue_start_hint': '위에 동영상 페이지 URL을 붙여넣거나 URL 목록을 가져오거나 탐색 탭에서 영상을 선택하세요.', 'settings_download': '다운로드 설정', 'settings_scope': '설정 적용 범위', 'settings_subtitles': '자막 설정', 'st_huangguo_collection': 'Huangguo: 모든 에피소드를 하나의 MP4로 합치기', 'st_huangguo_collection_hint': 'Watcher에서 Huangguo 시리즈의 모든 에피소드를 하나의 MP4 파일로 결합합니다. 기본적으로 꺼져 있습니다.', 'st_missav_title_roles': '역할 (제목 키워드)'})

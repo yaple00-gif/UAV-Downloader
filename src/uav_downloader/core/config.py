@@ -124,14 +124,14 @@ def get_ui_lang():
     code = _load_prefs().get('lang')
     if isinstance(code, str):
         code = code.strip()
-        if code in {'en', 'zh', 'zh-Hans', 'ja', 'th'}:
+        if code in {'en', 'ko', 'zh', 'zh-Hans', 'ja', 'th'}:
             return code
     return None
 
 
 def set_ui_lang(code):
     code = (code or '').strip()
-    if code not in {'en', 'zh', 'zh-Hans', 'ja', 'th'}:
+    if code not in {'en', 'ko', 'zh', 'zh-Hans', 'ja', 'th'}:
         code = 'en'
     try:
         with _prefs_lock:

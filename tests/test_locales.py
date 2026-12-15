@@ -36,7 +36,7 @@ from uav_downloader.i18n import locales
 from uav_downloader.sites.missav import MissAVBrowser
 
 
-LANGS = ['en', 'th', 'zh', 'zh-Hans', 'ja']
+LANGS = ['en', 'ko', 'th', 'zh', 'zh-Hans', 'ja']
 PLACEHOLDER_RE = re.compile(r'\{(\w+)\}')
 
 
@@ -79,6 +79,9 @@ def test_set_lang_accepts_supported_and_falls_back_to_english():
     locales.set_lang('ja')
     assert locales.get_lang() == 'ja'
 
+    locales.set_lang('ko')
+    assert locales.get_lang() == 'ko'
+
     locales.set_lang('xx')
     assert locales.get_lang() == 'en'
 
@@ -90,6 +93,9 @@ def test_ui_font_tracks_current_language():
     locales.set_lang('ja')
     assert locales.ui_font() == 'Yu Gothic UI'
 
+    locales.set_lang('ko')
+    assert locales.ui_font() == 'Malgun Gothic'
+
     locales.set_lang('en')
     assert locales.ui_font() == 'Microsoft JhengHei'
 
@@ -97,6 +103,9 @@ def test_ui_font_tracks_current_language():
 def test_state_label_translates_known_codes_and_keeps_unknown_codes():
     locales.set_lang('en')
     assert locales.state_label('下載中') == 'Downloading'
+
+    locales.set_lang('ko')
+    assert locales.state_label('已下載') == '완료'
 
     locales.set_lang('ja')
     assert locales.state_label('已下載') == '完了'
@@ -134,6 +143,7 @@ def test_recognition_quality_and_no_speech_copy_is_complete():
 def test_site_language_codes():
     expected = {
         'en': ('en', ''),
+        'ko': ('en', ''),
         'zh': ('', 'zh'),
         'zh-Hans': ('cn', 'zh'),
         'ja': ('ja', 'ja'),
@@ -157,6 +167,9 @@ def test_config_prefs_keep_theme_and_language(tmp_path, monkeypatch):
 
     config.set_ui_lang('th')
     assert config.get_ui_lang() == 'th'
+
+    config.set_ui_lang('ko')
+    assert config.get_ui_lang() == 'ko'
 
     config.set_theme('light')
 
